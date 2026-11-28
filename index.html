@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareFlow | Barangay Health Center</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #112b3c;
+    --navy2: #193e52;
+    --teal: #20b7a4;
+    --teal-light: #e5f8f4;
+    --bg: #f4f7fa;
+    --text: #263e50;
+    --muted: #8494a2;
+    --white: #ffffff;
+    --border: #e7edf2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: .2s;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: var(--navy);
+    color: white;
+    padding: 27px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 8px 6px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    background: var(--teal);
+    color: white;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo h2 {
+    font-family: Manrope, sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.logo h2 span {
+    color: #5de0c9;
+}
+
+.logo-sub {
+    color: #8ca9ba;
+    font-size: 11px;
+    margin: 8px 8px 32px;
+    letter-spacing: 1.5px;
+}
+
+.menu-label {
+    color: #7794a8;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.7px;
+    padding: 12px 10px;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: none;
+    background: transparent;
+    color: #b8cad6;
+    padding: 13px;
+    border-radius: 11px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    text-align: left;
+}
+
+.nav-btn:hover {
+    background: #1c4357;
+    color: white;
+}
+
+.nav-btn.active {
+    background: #1f5263;
+    color: white;
+    box-shadow: inset 3px 0 #34d1b4;
+}
+
+.nav-btn .icon {
+    font-size: 18px;
+    width: 23px;
+    text-align: center;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.staff-card {
+    padding: 14px;
+    background: #1a3d52;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: #35bda8;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.staff-card h4 {
+    font-size: 13px;
+}
+
+.staff-card small {
+    color: #9bb7c7;
+    font-size: 10px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 255px;
+    min-height: 100vh;
+    padding: 30px 38px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-family: Manrope, sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.topbar p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.top-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.date-pill {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    color: #60788a;
+}
+
+.live-pill {
+    background: #e4f7f1;
+    color: #14856c;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #20b7a4;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+/* PAGE SWITCH */
+
+.page {
+    display: none;
+    animation: appear .35s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(8px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* HOME HERO */
+
+.hero {
+    background: linear-gradient(120deg, #143a51, #167b83);
+    border-radius: 23px;
+    padding: 35px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid #ffffff18;
+    border-radius: 50%;
+    right: -80px;
+    top: -100px;
+    box-shadow: 0 0 0 35px #ffffff08, 0 0 0 75px #ffffff06;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 570px;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: #ffffff18;
+    border: 1px solid #ffffff25;
+    padding: 7px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    color: #bdf7e8;
+    margin-bottom: 16px;
+}
+
+.hero h2 {
+    font-family: Manrope, sans-serif;
+    font-size: 33px;
+    line-height: 1.25;
+    margin-bottom: 13px;
+}
+
+.hero h2 span {
+    color: #55e0c3;
+}
+
+.hero p {
+    color: #c7dfe9;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 520px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 23px;
+    flex-wrap: wrap;
+}
+
+.btn-white {
+    border: none;
+    background: white;
+    color: #16465c;
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.btn-white:hover {
+    background: #e5f8f4;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: #ffffff12;
+    border: 1px solid #ffffff30;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* STAT CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 23px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 17px;
+    transition: .25s;
+}
+
+.stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px #183f520b;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 41px;
+    height: 41px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
+
+.ic-blue {background:#e9f3ff;}
+.ic-green {background:#e4f8f1;}
+.ic-orange {background:#fff3e4;}
+.ic-purple {background:#f0eaff;}
+
+.stat-label {
+    color: #8796a4;
+    font-size: 12px;
+    margin-top: 17px;
+}
+
+.stat-value {
+    font-family: Manrope, sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    margin-top: 4px;
+    color: #1a3e54;
+}
+
+.stat-note {
+    font-size: 11px;
+    color: #98a6b1;
+    margin-top: 7px;
+}
+
+/* CONTENT */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 23px;
+    margin-bottom: 20px;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card-head h3 {
+    font-family: Manrope, sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.card-head p {
+    color: #93a1ac;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.text-btn {
+    border: none;
+    background: transparent;
+    color: #159a91;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* QUEUE ITEMS */
+
+.queue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.queue-item {
+    border: 1px solid #edf1f5;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: .2s;
+}
+
+.queue-item:hover {
+    background: #f8fbfd;
+}
+
+.patient-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.patient-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: #e9f5f7;
+    color: #34798a;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.patient-details {
+    min-width: 0;
+}
+
+.patient-details h4 {
+    font-size: 13px;
+    color: #29485b;
+}
+
+.patient-details p {
+    font-size: 11px;
+    color: #95a2ad;
+    margin-top: 4px;
+}
+
+.q-number {
+    color: #178f92;
+    font-weight: 800;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.wait-badge {
+    background: #fff5df;
+    color: #b37b23;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 5px 8px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-top: 6px;
+}
+
+.done-badge {
+    background: #e5f7ef;
+    color: #22865d;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 5px 8px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-top: 6px;
+}
+
+.empty {
+    text-align: center;
+    color: #9aa8b2;
+    padding: 30px 15px;
+    font-size: 13px;
+}
+
+/* QUICK INFO */
+
+.quick-info {
+    background: #f5fafb;
+    border-radius: 13px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.quick-info h4 {
+    font-size: 13px;
+    margin-bottom: 7px;
+    color: #315469;
+}
+
+.quick-info p {
+    font-size: 12px;
+    color: #8293a0;
+    line-height: 1.7;
+}
+
+/* FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    color: #536e80;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.field input,
+.field textarea,
+.field select {
+    width: 100%;
+    border: 1px solid #dfe8ef;
+    background: #fbfdff;
+    padding: 12px;
+    border-radius: 10px;
+    outline: none;
+    font-size: 13px;
+    color: #304c5f;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color: #25a9a5;
+    box-shadow: 0 0 0 3px #20b7a410;
+}
+
+.btn-primary {
+    background: #168d91;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background: #11767d;
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: #fff0f0;
+    color: #c44d4d;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.btn-danger:hover {
+    background: #ffe0e0;
+}
+
+.message {
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 17px;
+    font-size: 13px;
+    display: none;
+}
+
+.message.show {
+    display: block;
+}
+
+.message.success {
+    background: #e6f8ef;
+    color: #178452;
+}
+
+.message.error {
+    background: #fff0f0;
+    color: #bd4242;
+}
+
+.search-box {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dfe8ef;
+    border-radius: 10px;
+    background: white;
+    margin-bottom: 16px;
+    outline: none;
+    font-size: 13px;
+}
+
+/* ABOUT */
+
+.about-hero {
+    background: linear-gradient(120deg, #163d52, #20928c);
+    color: white;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 20px;
+}
+
+.about-hero h2 {
+    font-family: Manrope, sans-serif;
+    font-size: 28px;
+    margin-bottom: 13px;
+}
+
+.about-hero p {
+    color: #d3e7eb;
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 670px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.about-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+}
+
+.about-card .big-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.about-card h3 {
+    margin-bottom: 9px;
+    color: #254e65;
+}
+
+.about-card p {
+    font-size: 13px;
+    color: #8595a1;
+    line-height: 1.8;
+}
+
+/* RESOURCES */
+
+.resource {
+    border: 1px solid var(--border);
+    background: white;
+    padding: 19px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.resource:hover {
+    transform: translateX(4px);
+    background: #f9fcfd;
+}
+
+.resource-icon {
+    width: 47px;
+    height: 47px;
+    background: #e8f5f5;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.resource h4 {
+    color: #294e63;
+    font-size: 13px;
+}
+
+.resource p {
+    color: #8797a4;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* ADMIN */
+
+.admin-banner {
+    background: #153b52;
+    color: white;
+    border-radius: 17px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.admin-banner h2 {
+    font-family: Manrope, sans-serif;
+    margin-bottom: 8px;
+}
+
+.admin-banner p {
+    color: #bdd3de;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.admin-stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.admin-stat small {
+    color: #8b9ba7;
+    font-size: 11px;
+}
+
+.admin-stat h2 {
+    font-size: 27px;
+    margin-top: 9px;
+    color: #1d4c65;
+}
+
+.admin-stat p {
+    font-size: 11px;
+    color: #9aa8b2;
+    margin-top: 6px;
+}
+
+.admin-tools {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: #edf8f7;
+    padding: 23px;
+    border-radius: 16px;
+    margin-top: 18px;
+}
+
+.contact-box h3 {
+    color: #286174;
+    margin-bottom: 12px;
+}
+
+.contact-box p {
+    font-size: 13px;
+    color: #718794;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #a1adb7;
+    font-size: 11px;
+    padding: 30px 10px 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        width: 72px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        justify-content: center;
+        margin: 0;
+    }
+
+    .logo h2,
+    .logo-sub,
+    .menu-label,
+    .nav-btn .nav-text,
+    .staff-card,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-btn {
+        justify-content: center;
+        padding: 13px 3px;
+    }
+
+    .nav-btn .icon {
+        font-size: 20px;
+    }
+
+    .main {
+        margin-left: 72px;
+        padding: 20px 13px;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .date-pill {
+        display: none;
+    }
+
+    .hero {
+        padding: 24px 20px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    .hero p {
+        font-size: 12px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 15px;
+    }
+
+    .stat-value {
+        font-size: 24px;
+    }
+
+    .content-grid,
+    .about-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">✚</div>
+        <h2>Care<span>Flow</span></h2>
+    </div>
+
+    <p class="logo-sub">BARANGAY HEALTH CENTER</p>
+
+    <p class="menu-label">MENU</p>
+
+    <button class="nav-btn active" onclick="openPage('home',this)">
+        <span class="icon">⌂</span>
+        <span class="nav-text">Home</span>
+    </button>
+
+    <button class="nav-btn" onclick="openPage('queue',this)">
+        <span class="icon">☷</span>
+        <span class="nav-text">Patient Queue</span>
+    </button>
+
+    <button class="nav-btn" onclick="openPage('add',this)">
+        <span class="icon">＋</span>
+        <span class="nav-text">Add Patient</span>
+    </button>
+
+    <p class="menu-label">EXPLORE</p>
+
+    <button class="nav-btn" onclick="openPage('about',this)">
+        <span class="icon">ⓘ</span>
+        <span class="nav-text">About Us</span>
+    </button>
+
+    <button class="nav-btn" onclick="openPage('resources',this)">
+        <span class="icon">▤</span>
+        <span class="nav-text">Resources</span>
+    </button>
+
+    <button class="nav-btn" onclick="openPage('contact',this)">
+        <span class="icon">✉</span>
+        <span class="nav-text">Contact</span>
+    </button>
+
+    <p class="menu-label">MANAGEMENT</p>
+
+    <button class="nav-btn" onclick="openPage('admin',this)">
+        <span class="icon">⚙</span>
+        <span class="nav-text">Admin Dashboard</span>
+    </button>
+
+    <div class="sidebar-bottom">
+        <div class="staff-card">
+            <div class="avatar">A</div>
+            <div>
+                <h4>Administrator</h4>
+                <small>Health Center Staff</small>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1 id="pageTitle">Home</h1>
+            <p id="pageSubtitle">Welcome to your community health center.</p>
+        </div>
+
+        <div class="top-actions">
+            <div class="date-pill" id="dateDisplay">📅 Today</div>
+            <div class="live-pill"><span class="live-dot"></span> SYSTEM ACTIVE</div>
+        </div>
+    </header>
+
+    <!-- HOME -->
+    <section class="page active" id="home">
+
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-tag">✦ COMMUNITY HEALTH MANAGEMENT</div>
+                <h2>Care for everyone.<br><span>Queue with ease.</span></h2>
+                <p>
+                    Welcome to CareFlow, your barangay health queue tracker.
+                    Helping organize patient visits and make community healthcare
+                    services easier to monitor.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="btn-white" onclick="openPage('add')">＋ Register Patient</button>
+                    <button class="btn-outline" onclick="openPage('about')">Discover CareFlow ↗</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="stats">
+
+            <div class="stat">
+                <div class="stat-top">
+                    <div class="stat-icon ic-blue">👥</div>
+                </div>
+                <p class="stat-label">Total Patients</p>
+                <h2 class="stat-value" id="totalPatients">0</h2>
+                <p class="stat-note">All saved demo records</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <div class="stat-icon ic-green">🟢</div>
+                </div>
+                <p class="stat-label">Currently Waiting</p>
+                <h2 class="stat-value" id="waitingCount">0</h2>
+                <p class="stat-note">Patients in queue</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <div class="stat-icon ic-orange">🌐</div>
+                </div>
+                <p class="stat-label">Website Visitors</p>
+                <h2 class="stat-value" id="visitorCount">0</h2>
+                <p class="stat-note">Demo browser visit counter</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-top">
+                    <div class="stat-icon ic-purple">🔢</div>
+                </div>
+                <p class="stat-label">Next Queue No.</p>
+                <h2 class="stat-value" id="nextNumber">01</h2>
+                <p class="stat-note">Automatic queue numbering</p>
+            </div>
+        </div>
+
+        <!-- HOME CONTENT -->
+        <div class="content-grid">
+
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <h3>Recent Patients</h3>
+                        <p>Latest queue registrations</p>
+                    </div>
+                    <button class="text-btn" onclick="openPage('queue')">View All →</button>
+                </div>
+
+                <div class="queue-list" id="homeQueue"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <h3>Health Center Overview</h3>
+                        <p>Quick system information</p>
+                    </div>
+                </div>
+
+                <div class="quick-info">
+                    <h4>🩺 Patient Services</h4>
+                    <p>Organize check-ups and patient visits using a simple digital queue.</p>
+                </div>
+
+                <div class="quick-info">
+                    <h4>📋 Queue Monitoring</h4>
+                    <p>View patient queue numbers and registration information from the dashboard.</p>
+                </div>
+
+                <div class="quick-info">
+                    <h4>💚 Community Care</h4>
+                    <p>Designed to demonstrate how digital tools can support barangay health services.</p>
+                </div>
+
+                <button class="btn-primary" style="width:100%" onclick="openPage('resources')">
+                    Explore Health Resources →
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- QUEUE PAGE -->
+    <section class="page" id="queue">
+
+        <div class="card">
+            <div class="card-head">
+                <div>
+                    <h3>Patient Queue List</h3>
+                    <p>Monitor and manage demo patient entries</p>
+                </div>
+                <button class="btn-primary" onclick="openPage('add')">＋ Add Patient</button>
+            </div>
+
+            <input class="search-box" id="searchInput"
+                   placeholder="🔍 Search patient name or health concern...">
+
+            <div class="queue-list" id="allQueue"></div>
+        </div>
+
+    </section>
+
+    <!-- ADD PATIENT PAGE -->
+    <section class="page" id="add">
+
+        <div class="card">
+            <div class="card-head">
+                <div>
+                    <h3>Patient Registration</h3>
+                    <p>Enter dummy information to create a queue entry</p>
+                </div>
+            </div>
+
+            <div class="message" id="formMessage"></div>
+
+            <form id="patientForm">
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Patient Name *</label>
+                        <input id="patientName" placeholder="e.g. Juan Dela Cruz" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Health Concern *</label>
+                        <input id="patientConcern" placeholder="e.g. General check-up" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Arrival Date *</label>
+                        <input id="arrivalDate" type="date" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Arrival Time *</label>
+                        <input id="arrivalTime" type="time" required>
+                    </div>
+
+                    <div class="field full">
+                        <label>Additional Notes</label>
+                        <textarea id="patientNotes" rows="3" placeholder="Optional notes for this demo entry..."></textarea>
+                    </div>
+
+                    <div class="field full">
+                        <button class="btn-primary" type="submit">💾 Save Patient Entry</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="quick-info" style="margin-top:20px;">
+                <h4>🔒 Dummy Data Reminder</h4>
+                <p>Use fictional names and information only. This prototype is not a real patient records system.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section class="page" id="about">
+
+        <div class="about-hero">
+            <div class="hero-tag">ABOUT OUR SYSTEM</div>
+            <h2>CareFlow — Making healthcare more organized.</h2>
+            <p>
+                CareFlow is a Barangay Health Queue Tracker prototype that
+                demonstrates how digital technology can help organize patient
+                registration, queue monitoring, and basic health center
+                information in one place.
+            </p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-card">
+                <div class="big-icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>
+                    To demonstrate a simple and accessible way of organizing
+                    patient queues and supporting community health service monitoring.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <div class="big-icon">🌟</div>
+                <h3>Our Vision</h3>
+                <p>
+                    A community where health services are organized, welcoming,
+                    and supported by helpful digital technology.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <div class="big-icon">💡</div>
+                <h3>Our Purpose</h3>
+                <p>
+                    Provide a demonstration of queue registration, patient
+                    monitoring, and dashboard statistics in a single website.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <div class="big-icon">🤝</div>
+                <h3>Community First</h3>
+                <p>
+                    The design focuses on clarity, convenience, and the
+                    importance of organized community health services.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RESOURCES PAGE -->
+    <section class="page" id="resources">
+
+        <div class="card">
+            <div class="card-head">
+                <div>
+                    <h3>Health & Helpful Resources</h3>
+                    <p>Helpful health organizations and information websites</p>
+                </div>
+            </div>
+
+            <a class="resource" href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">
+                <div class="resource-icon">🏥</div>
+                <div>
+                    <h4>Department of Health Philippines ↗</h4>
+                    <p>Public health information, programs, and announcements</p>
+                </div>
+            </a>
+
+            <a class="resource" href="https://www.who.int/" target="_blank" rel="noopener noreferrer">
+                <div class="resource-icon">🌍</div>
+                <div>
+                    <h4>World Health Organization ↗</h4>
+                    <p>Health information and worldwide health guidance</p>
+                </div>
+            </a>
+
+            <a class="resource" href="https://redcross.org.ph/" target="_blank" rel="noopener noreferrer">
+                <div class="resource-icon">❤️</div>
+                <div>
+            <h4>Philippine Red Cross ↗</h4>
+            <p>Humanitarian services and emergency preparedness</p>
+                </div>
+            </a>
+
+            <a class="resource" href="https://www.philhealth.gov.ph/" target="_blank" rel="noopener noreferrer">
+                <div class="resource-icon">💙</div>
+                <div>
+                    <h4>PhilHealth ↗</h4>
+                    <p>Information about health insurance programs and services</p>
+                </div>
+            </a>
+        </div>
+
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section class="page" id="contact">
+
+        <div class="card">
+            <div class="card-head">
+                <div>
+                    <h3>Contact & Information</h3>
+                    <p>CareFlow Barangay Health Queue Tracker</p>
+                </div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="big-icon">🏥</div>
+                    <h3>Health Center</h3>
+                    <p>Barangay health center queue management prototype.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="big-icon">🕒</div>
+                    <h3>Service Monitoring</h3>
+                    <p>Queue entries can be viewed through the website's dashboard.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="big-icon">💻</div>
+                    <h3>System Information</h3>
+                    <p>CareFlow Web Prototype — Version 1.0</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="big-icon">📩</div>
+                    <h3>School Project</h3>
+                    <p>Created as a demonstration of a community healthcare technology concept.</p>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <h3>Important Notice</h3>
+                <p>
+                    CareFlow is a school prototype. It is not officially connected
+                    to any barangay health center, medical professional, or government
+                    database. All records must be fictional.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ADMIN PAGE -->
+    <section class="page" id="admin">
+
+        <div class="admin-banner">
+            <h2>🛡️ Admin Monitoring Center</h2>
+            <p>
+                Welcome to the administrator dashboard. Monitor demo visitors,
+                patient queue statistics, and system activity.
+            </p>
+        </div>
+
+        <div class="admin-stats">
+
+            <div class="admin-stat">
+                <small>All Patient Records</small>
+                <h2 id="adminTotal">0</h2>
+                <p>Total saved demo entries</p>
+            </div>
+
+            <div class="admin-stat">
+                <small>Website Visitors</small>
+                <h2 id="adminVisitors">0</h2>
+                <p>Browser demo visit counter</p>
+            </div>
+
+            <div class="admin-stat">
+                <small>Waiting Queue</small>
+                <h2 id="adminWaiting">0</h2>
+                <p>Entries currently marked waiting</p>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <div>
+                    <h3>Admin Tools</h3>
+                    <p>Refresh system statistics or clear demo records</p>
+                </div>
+            </div>
+
+            <div class="admin-tools">
+                <button class="btn-primary" onclick="refreshSystem()">↻ Refresh Dashboard</button>
+                <button class="btn-danger" onclick="clearRecords()">🗑 Clear All Patient Records</button>
+                <button class="btn-danger" onclick="resetVisitors()">Reset Visitor Counter</button>
+            </div>
+
+            <div class="contact-box">
+                <h3>📌 Admin Reminder</h3>
+                <p>
+                    Visitor count is stored in this browser only. It is not a real
+                    unique visitor analytics system. Admin tools are for demonstration
+                    and are not protected by real authentication.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <div>
+                    <h3>All Patient Records</h3>
+                    <p>Admin view of the current demo entries</p>
+                </div>
+            </div>
+            <div class="queue-list" id="adminQueue"></div>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <p>✚ CareFlow Barangay Health Tracker</p>
+        <p style="margin-top:7px;">Community Care • Organized Service • Digital Innovation</p>
+    </footer>
+
+</main>
+
+<script>
+/* =============================
+   PAGE NAVIGATION
+============================= */
+
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll(".nav-btn");
+
+const pageInfo = {
+    home: ["Home", "Welcome to your community health center."],
+    queue: ["Patient Queue", "Monitor patient queue entries."],
+    add: ["Add Patient", "Register a new queue entry."],
+    about: ["About Us", "Discover the CareFlow system."],
+    resources: ["Resources", "Helpful health information websites."],
+    contact: ["Contact", "System and project information."],
+    admin: ["Admin Dashboard", "Monitor visitors and patient queue records."]
+};
+
+function openPage(id, button) {
+    pages.forEach(page => page.classList.remove("active"));
+
+    document.getElementById(id).classList.add("active");
+
+    navButtons.forEach(btn => btn.classList.remove("active"));
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        navButtons.forEach(btn => {
+            if (btn.getAttribute("onclick").includes("'" + id + "'")) {
+                btn.classList.add("active");
+            }
+        });
+    }
+
+    document.getElementById("pageTitle").textContent = pageInfo[id][0];
+    document.getElementById("pageSubtitle").textContent = pageInfo[id][1];
+
+    refreshSystem();
+}
+
+/* =============================
+   DATE
+============================= */
+
+function localDate() {
+    const d = new Date();
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+}
+
+document.getElementById("dateDisplay").textContent =
+    "📅 " + new Date().toLocaleDateString("en-PH", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+    });
+
+/* =============================
+   VISITOR COUNTER
+   Counts page opens in this browser.
+============================= */
+
+let visitors = Number(localStorage.getItem("careFlowVisitors") || 0);
+
+visitors++;
+localStorage.setItem("careFlowVisitors", visitors);
+
+/* =============================
+   STORAGE
+============================= */
+
+function getPatients() {
+    return JSON.parse(localStorage.getItem("careFlowPatients") || "[]");
+}
+
+function savePatients(data) {
+    localStorage.setItem("careFlowPatients", JSON.stringify(data));
+}
+
+function nextQueueNumber() {
+    const patients = getPatients();
+    if (!patients.length) return 1;
+
+    return Math.max(...patients.map(p => Number(p.queueNum) || 0)) + 1;
+}
+
+/* =============================
+   SAFE HTML
+============================= */
+
+function safe(text) {
+    return String(text ?? "").replace(/[&<>"']/g, function(ch) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[ch];
+    });
+}
+
+/* =============================
+   QUEUE RENDERING
+============================= */
+
+function patientCard(p, adminMode = false) {
+    const initials = String(p.name || "P")
+        .split(" ")
+        .slice(0, 2)
+        .map(s => s[0] || "")
+        .join("")
+        .toUpperCase();
+
+    return `
+    <div class="queue-item">
+        <div class="patient-left">
+            <div class="patient-avatar">${safe(initials)}</div>
+            <div class="patient-details">
+                <h4>${safe(p.name)}</h4>
+                <p>${safe(p.concern)} · ${safe(p.date)} ${safe(p.time)}</p>
+                <span class="${p.status === "Completed" ? "done-badge" : "wait-badge"}">
+                    ${safe(p.status || "Waiting")}
+                </span>
+            </div>
+        </div>
+
+        <div style="text-align:right">
+            <div class="q-number">#${safe(p.queueNum)}</div>
+            ${adminMode ? `
+                <button class="btn-danger" onclick="deletePatient(${p.id})"
+                style="margin-top:8px">Remove</button>
+            ` : ""}
+        </div>
+    </div>`;
+}
+
+function renderHome() {
+    const patients = getPatients();
+    const waiting = patients.filter(p => p.status !== "Completed");
+
+    document.getElementById("totalPatients").textContent = patients.length;
+    document.getElementById("waitingCount").textContent = waiting.length;
+    document.getElementById("visitorCount").textContent = visitors;
+    document.getElementById("nextNumber").textContent =
+        String(nextQueueNumber()).padStart(2, "0");
+
+    const recent = patients.slice(-4).reverse();
+    const homeQueue = document.getElementById("homeQueue");
+
+    if (!recent.length) {
+        homeQueue.innerHTML = `<div class="empty">No patients registered yet.<br>Click Add Patient to start.</div>`;
+    } else {
+        homeQueue.innerHTML = recent.map(p => patientCard(p)).join("");
+    }
+}
+
+function renderQueue(search = "") {
+    const patients = getPatients().filter(p =>
+        (p.name + " " + p.concern)
+            .toLowerCase()
+            .includes(search.toLowerCase())
+    );
+
+    const list = document.getElementById("allQueue");
+
+    if (!patients.length) {
+        list.innerHTML = `<div class="empty">No patient entries found.</div>`;
+        return;
+    }
+
+    list.innerHTML = patients.slice().reverse().map(p => patientCard(p, true)).join("");
+}
+
+function renderAdmin() {
+    const patients = getPatients();
+    const waiting = patients.filter(p => p.status !== "Completed");
+
+    document.getElementById("adminTotal").textContent = patients.length;
+    document.getElementById("adminVisitors").textContent = visitors;
+    document.getElementById("adminWaiting").textContent = waiting.length;
+
+    const list = document.getElementById("adminQueue");
+
+    if (!patients.length) {
+        list.innerHTML = `<div class="empty">No demo records available.</div>`;
+        return;
+    }
+
+    list.innerHTML = patients.slice().reverse().map(p => patientCard(p, true)).join("");
+}
+
+/* =============================
+   REFRESH
+============================= */
+
+function refreshSystem() {
+    renderHome();
+    renderQueue(document.getElementById("searchInput")?.value || "");
+    renderAdmin();
+}
+
+/* =============================
+   ADD PATIENT
+============================= */
+
+document.getElementById("patientForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("patientName").value.trim();
+    const concern = document.getElementById("patientConcern").value.trim();
+    const date = document.getElementById("arrivalDate").value;
+    const time = document.getElementById("arrivalTime").value;
+    const notes = document.getElementById("patientNotes").value.trim();
+
+    const message = document.getElementById("formMessage");
+
+    message.className = "message";
+    message.textContent = "";
+
+    if (!name || !concern || !date || !time) {
+        message.className = "message show error";
+        message.textContent = "Please complete all required fields.";
+        return;
+    }
+
+    if (date > localDate()) {
+        message.className = "message show error";
+        message.textContent = "Future arrival dates are not allowed.";
+        return;
+    }
+
+    const patients = getPatients();
+
+    const newPatient = {
+        id: Date.now(),
+        name,
+        concern,
+        date,
+        time,
+        notes,
+        queueNum: nextQueueNumber(),
+        status: "Waiting"
+    };
+
+    patients.push(newPatient);
+    savePatients(patients);
+
+    message.className = "message show success";
+    message.textContent = "Patient entry saved! Queue Number: #" + newPatient.queueNum;
+
+    this.reset();
+    refreshSystem();
+});
+
+/* =============================
+   SEARCH
+============================= */
+
+document.getElementById("searchInput").addEventListener("input", function() {
+    renderQueue(this.value);
+});
+
+/* =============================
+   DELETE
+============================= */
+
+function deletePatient(id) {
+    if (!confirm("Remove this demo patient entry?")) return;
+
+    const patients = getPatients().filter(p => p.id !== id);
+    savePatients(patients);
+    refreshSystem();
+}
+
+/* =============================
+   ADMIN TOOLS
+============================= */
+
+function clearRecords() {
+    if (!confirm("Are you sure you want to remove all demo patient records?")) return;
+
+    savePatients([]);
+    refreshSystem();
+    alert("Demo patient records cleared.");
+}
+
+function resetVisitors() {
+    if (!confirm("Reset the demo visitor counter?")) return;
+
+    visitors = 0;
+    localStorage.setItem("careFlowVisitors", "0");
+    refreshSystem();
+    alert("Visitor counter reset.");
+}
+
+/* =============================
+   INITIALIZE
+============================= */
+
+refreshSystem();
+</script>
+
+</body>
+</html>
